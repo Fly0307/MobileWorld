@@ -1,0 +1,132 @@
+[
+  {
+    "task": "OpenFlightModeTask",
+    "traj": "traj_logs/nothink_flight/OpenFlightModeTask/traj.json",
+    "steps": 4,
+    "tokens": 34326,
+    "actions": [
+      "drag",
+      "drag",
+      "drag",
+      "unknown"
+    ],
+    "sha256": "ee665a43ae7cc5de"
+  },
+  {
+    "task": "OpenFlightModeTask",
+    "traj": "traj_logs/nothink3/OpenFlightModeTask/traj.json",
+    "steps": 5,
+    "tokens": 27467,
+    "actions": [
+      "drag",
+      "drag",
+      "drag",
+      "click",
+      "answer"
+    ],
+    "sha256": "08b9b65ae29653bc"
+  },
+  {
+    "task": "OpenFlightModeTask",
+    "traj": "traj_logs/smoke3/OpenFlightModeTask/traj.json",
+    "steps": 3,
+    "tokens": 27444,
+    "actions": [
+      "drag",
+      "drag",
+      "unknown"
+    ],
+    "sha256": "ade033eda1423603"
+  },
+  {
+    "task": "OpenFlightModeTask",
+    "traj": "traj_logs/smoke_qwen38_27b/OpenFlightModeTask/traj.json",
+    "steps": 1,
+    "tokens": 2971,
+    "actions": [
+      "drag"
+    ],
+    "sha256": "feffab07e90a0c85"
+  },
+  {
+    "task": "SetAlarmTask",
+    "traj": "traj_logs/rep_SetAlarmTask/SetAlarmTask/traj.json",
+    "steps": 14,
+    "tokens": 92227,
+    "actions": [
+      "click",
+      "click",
+      "click",
+      "click",
+      "click",
+      "click",
+      "click",
+      "click",
+      "click",
+      "click",
+      "click",
+      "click",
+      "click",
+      "answer"
+    ],
+    "sha256": "693c76f75e679d36"
+  },
+  {
+    "task": "SumFileLinesTask",
+    "traj": "traj_logs/rep_SumFileLinesTask/SumFileLinesTask/traj.json",
+    "steps": 20,
+    "tokens": 139678,
+    "actions": [
+      "click",
+      "scroll",
+      "click",
+      "click",
+      "click",
+      "click",
+      "navigate_back",
+      "long_press",
+      "click",
+      "click",
+      "click",
+      "click",
+      "click",
+      "click",
+      "click",
+      "click",
+      "click",
+      "click",
+      "click",
+      "click"
+    ],
+    "sha256": "243244b097053be1"
+  },
+  {
+    "task": "PlanDrivingRouteSmsTask",
+    "traj": "traj_logs/rep_PlanDrivingRouteSmsTask/PlanDrivingRouteSmsTask/traj.json",
+    "steps": 20,
+    "tokens": 144740,
+    "actions": [
+      "click",
+      "click",
+      "click",
+      "click",
+      "click",
+      "input_text",
+      "click",
+      "drag",
+      "click",
+      "click",
+      "click",
+      "click",
+      "click",
+      "click",
+      "click",
+      "click",
+      "click",
+      "click",
+      "click",
+      "click"
+    ],
+    "sha256": "2672fe6f6b0507a2"
+  }
+]
