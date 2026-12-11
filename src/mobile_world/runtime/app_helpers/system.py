@@ -103,6 +103,53 @@ def reset_maps(controller: AndroidController):
     execute_adb(f"adb -s {controller.device} shell pm clear {pkg}")
 
 
+def extract_sms_body(line: str) -> str | None:
+    """Extract SMS body from an ADB 'content query' output line.
+
+    The body field is the last column in the output, so we take everything
+    after 'body=' to the end of line. This avoids splitting on commas that
+    are part of the message text.
+    """
+    if "body=" not in line:
+        return None
+    value = line.split("body=", 1)[-1].strip()
+    if value and value != "NULL":
+        return value
+    return None
+
+
+def get_sent_sms_bodies_via_adb(controller: AndroidController, phone_number: str) -> list[str]:
+    """Return sent SMS bodies for ``phone_number``, newest first."""
+    try:
+        remote_cmd = (
+            "content query --uri content://sms/sent "
+            '--projection address:date:body --sort "date DESC"'
+        )
+        query_cmd = f"adb -s {controller.device} shell '{remote_cmd}'"
+        result = execute_adb(query_cmd, output=False, root_required=True)
+        if not result.success or not result.output:
+            logger.warning(f"Failed to query SMS database: {result.error}")
+            return []
+
+        bodies = []
+        for row in result.output.strip().split("\nRow"):
+            if not row.strip():
+                continue
+
+            address_match = re.search(r"\baddress=([^,]*)", row)
+            if not address_match or address_match.group(1).strip() != phone_number:
+                continue
+
+            body = extract_sms_body(row)
+            if body is not None:
+                bodies.append(body)
+
+        return bodies
+    except Exception as e:
+        logger.error(f"Error getting sent SMS bodies via ADB: {e}")
+        return []
+
+
 def check_sms_via_adb(
     controller: AndroidController, phone_number: str, content: str | list[str]
 ) -> bool:
@@ -140,8 +187,9 @@ def check_sms_via_adb(
 
             body_text_lower = ""
             if "body=" in line:
-                # Extract body content
-                body_text_lower = line.split("body=")[-1].split(",")[0].strip().lower()
+                body_text = extract_sms_body(line)
+                if body_text:
+                    body_text_lower = body_text.lower()
 
             if not isinstance(content, list):
                 content = [str(content)]

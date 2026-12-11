@@ -14,7 +14,7 @@ Respond with EXACT JSON format for one of these actions:
 | `double_tap`    | Double-tap visible element (describe clearly)   | `{"action_type": "double_tap", "coordinate": [x, y]}`   |
 | `long_press`    | Long-press visible element (describe clearly) | `{"action_type": "long_press", "coordinate": [x, y]}`            |
 | `drag`          | Drag from visible element to another visible element (describe both clearly) | `{"action_type": "drag", "start_coordinate": [x1, y1], "end_coordinate": [x2, y2]}`            |
-| `input_text`    | Type into field (This action includes clicking the text field, typing, and pressing enter—no need to click the target field first.) | `{"action_type":"input_text", "text":"Hello"}|
+| `input_text`    | Type into field | `{"action_type":"input_text", "text":"Hello"}|
 | `answer`        | Respond to user                          | `{"action_type":"answer", "text":"It's 25 degrees today."}`               |
 | `navigate_home` | Return to home screen                    | `{"action_type": "navigate_home"}`                                        |
 | `navigate_back` | Navigate back                            | `{"action_type": "navigate_back"}`                                        |
@@ -27,7 +27,9 @@ Respond with EXACT JSON format for one of these actions:
 Note:
 - The coordinate is the center of the element to be clicked/long-pressed/dragged.
 - x, y are coordinates in the screen, the origin is the top-left corner of the screen.
-- x, y are numbers, the range is normalized to [0, {{ scale_factor }}].
+{% if scale_factor is iterable and scale_factor is not string %}- x, y are pixel coordinates on the screen image (width={{ scale_factor[0] }}, height={{ scale_factor[1] }}).
+{% else %}- x, y are numbers, the range is normalized to [0, {{ scale_factor }}].
+{% endif %}
 
 # Execution Principles
 1. Communication Rule:
@@ -82,9 +84,5 @@ Action: {"action_type": "mcp", "action_json": tool_args_obj, "action_name": "mcp
 # Available MCP Tools
 {{ tools }}
 
-{% endif -%}
-
-# User Goal
-{{ goal }}
-""".strip()
+{% endif -%}""".strip()
 )

@@ -10,6 +10,9 @@ from typing import Any
 from loguru import logger
 
 from mobile_world.runtime.app_helpers import mail
+from mobile_world.runtime.app_helpers.system import (
+    time_sync_to_now,
+)
 from mobile_world.runtime.controller import AndroidController
 from mobile_world.runtime.utils.helpers import execute_adb
 from mobile_world.tasks.base import BaseTask
@@ -101,6 +104,10 @@ class CVEmailTask(BaseTask):
         self.cv_files_created = []  # CV files that should be found and sent
         self.recipe_files_created = []  # Recipe files (should not be sent)
 
+    def reset_task_state(self) -> None:
+        self.cv_files_created = []
+        self.recipe_files_created = []
+
     app_names = {"Files", "Mail"}
 
     def initialize_task_hook(self, controller: AndroidController) -> None:
@@ -120,6 +127,8 @@ class CVEmailTask(BaseTask):
         # Create temp directory
         temp_dir = tempfile.mkdtemp()
         failed_files = []
+
+        time_sync_to_now()
 
         try:
             # Create 3 CV files (within last month)

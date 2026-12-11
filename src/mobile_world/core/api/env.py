@@ -26,6 +26,7 @@ from mobile_world.runtime.utils.docker import (
 )
 from mobile_world.runtime.utils.models import (
     DEFAULT_IMAGE,
+    DEFAULT_IMAGE_FILTER,
     DEFAULT_NAME_PREFIX,
     ContainerConfig,
     ContainerInfo,
@@ -178,6 +179,7 @@ def build_container_config(
     env_file_path: Path | None = None,
     dev_src_path: Path | None = None,
     index: int | None = None,
+    http_proxy: str | None = None,
 ) -> ContainerConfig:
     """Build a container configuration.
 
@@ -193,6 +195,7 @@ def build_container_config(
         env_file_path: Path to .env file
         dev_src_path: Path to src directory for dev mode
         index: Container index (auto-determined if None)
+        http_proxy: Outbound HTTP(S) proxy URL exposed to container + emulator
 
     Returns:
         ContainerConfig object
@@ -213,6 +216,7 @@ def build_container_config(
         enable_vnc=enable_vnc,
         env_file_path=env_file_path,
         dev_src_path=dev_src_path,
+        http_proxy=http_proxy,
     )
 
 
@@ -244,6 +248,11 @@ def launch_container(
     envs: dict[str, str] = {}
     if config.enable_vnc or config.dev_mode:
         envs["ENABLE_VNC"] = "true"
+    if config.http_proxy:
+        envs["http_proxy"] = config.http_proxy
+        envs["https_proxy"] = config.http_proxy
+        envs["HTTP_PROXY"] = config.http_proxy
+        envs["HTTPS_PROXY"] = config.http_proxy
 
     volumes: list[tuple[str, str]] = []
     if config.dev_src_path:
@@ -368,7 +377,7 @@ def launch_containers(
 
 
 def list_containers(
-    image_filter: str = DEFAULT_IMAGE,
+    image_filter: str = DEFAULT_IMAGE_FILTER,
     name_prefix: str | None = DEFAULT_NAME_PREFIX,
     include_all: bool = False,
 ) -> list[ContainerInfo]:
@@ -502,7 +511,7 @@ def remove_container(container_name: str, force: bool = True, volumes: bool = Tr
 
 def remove_containers(
     container_names: list[str] | None = None,
-    image_filter: str = DEFAULT_IMAGE,
+    image_filter: str = DEFAULT_IMAGE_FILTER,
     name_prefix: str = DEFAULT_NAME_PREFIX,
     force: bool = True,
     volumes: bool = True,
