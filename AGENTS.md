@@ -4,9 +4,32 @@
 `../AGENTS.md`；若两者冲突，涉及本子模块运行细节时以本文件为准，
 涉及论文证据边界时以上级文件为准。
 
-> 该仓库是 `Tongyi-MAI/MobileWorld` 的 fork（当前 origin：
-> `github.com/Fly0307/MobileWorld.git`）。本地扩展一律放在
+> 该仓库是 `Tongyi-MAI/MobileWorld` 的 fork。本地扩展一律放在
 > `local_agents/` 等新增目录，**不修改上游 `src/` 源码**，便于后续同步上游。
+
+## 0. 分支与同步流程（最先阅读）
+
+| 角色 | remote | 用途 |
+| --- | --- | --- |
+| `origin` | `git@github.com:Fly0307/MobileWorld.git` | 个人 fork，工作分支为 **`zx`** |
+| `upstream` | `https://github.com/Tongyi-MAI/MobileWorld.git` | 官方上游，只读 |
+
+**所有修改与提交都在 `zx` 上进行，`main` 只跟踪官方上游、不直接提交。**
+
+```bash
+git fetch upstream
+git checkout zx
+git merge upstream/main --no-edit   # 先吸收官方更新
+# ... 修改与测试 ...
+git add -A && git commit -m "..."
+git push origin zx                  # 推送到个人 fork 的 zx
+```
+
+- 开工前、提交前都先同步 `upstream/main`，避免长期分叉。
+- 合并冲突在 `zx` 上解决并重新测试；不要修改 `upstream/main`。
+- 早期在 `main` 上的本地提交（local_agents / AGENTS.md / local_runs）
+  已 cherry-pick 到 `zx`，`main` 不再接受新提交。
+- 父仓 `.gitmodules` 中 `branch = zx`，父仓子模块指针必须指向已推送的 `zx` 提交。
 
 ---
 
